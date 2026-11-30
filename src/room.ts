@@ -60,7 +60,7 @@ form.addEventListener('submit', async event => {
     phrase.value = ''
     title.focus()
   } catch {
-    status.textContent = 'That phrase did not open this copy. Use the full recovery phrase from the preceding page; the directory name alone will not open it.'
+    status.textContent = 'That phrase did not open this copy.'
     submit.disabled = false
     phrase.focus()
   }

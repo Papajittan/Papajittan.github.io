@@ -1,5 +1,5 @@
 import type { Transmission } from './content'
-import { element, paragraphs, hints, continuation } from './ui'
+import { element, paragraphs, continuation } from './ui'
 
 export function renderTransmission(room: HTMLElement, content: Transmission) {
   const draft = element('section', '', 'draft-console')
@@ -53,7 +53,7 @@ export function renderTransmission(room: HTMLElement, content: Transmission) {
   form.addEventListener('submit', event => {
     event.preventDefault()
     if (input.value.trim().toLowerCase().replace(/^\/+|\/+$/g, '') !== content.puzzle.answer.toLowerCase()) {
-      status.textContent = 'No directory recovered. Look at where each outgoing draft begins.'
+      status.textContent = 'No directory recovered.'
       return
     }
     submit.disabled = true
@@ -61,5 +61,4 @@ export function renderTransmission(room: HTMLElement, content: Transmission) {
     continuation(room, content.puzzle.next)
   })
   room.append(draft, transmission, logs, form)
-  hints(room, content.puzzle.hints)
 }

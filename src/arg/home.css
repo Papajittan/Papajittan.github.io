@@ -30,8 +30,6 @@
 .earlier-copy :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .earlier-copy .receipt { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--color-gray); }
 .earlier-copy .receipt h3 { margin: 0; }
-.earlier-copy .help { margin-top: 1rem; }
-.earlier-copy .help summary { cursor: pointer; }
 .earlier-copy .muted { color: var(--color-fg-dim); }
 .earlier-copy .status { min-height: 1.6em; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .lain-whisper { animation: none; } }

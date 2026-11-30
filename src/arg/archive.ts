@@ -1,7 +1,7 @@
 import { unseal } from './crypto.mjs'
 import type { Envelope } from './crypto.mjs'
 import type { Archive, RecoveredDocument } from './content'
-import { element, paragraphs, hints, continuation } from './ui'
+import { element, paragraphs, continuation } from './ui'
 
 export async function fetchCapsule(id: string) {
   if (!/^[a-f0-9]{32}$/.test(id)) throw new Error('Invalid asset')
@@ -92,7 +92,7 @@ export function renderArchive(room: HTMLElement, content: Archive, secret: strin
   address.autocomplete = 'off'
   address.spellcheck = false
   address.setAttribute('autocapitalize', 'none')
-  const addressNote = element('p', 'Join the words in revision order. Spaces, hyphens and surrounding slashes are accepted.', 'muted address-note')
+  const addressNote = element('p', 'Spaces, hyphens and surrounding slashes are accepted.', 'muted address-note')
   addressNote.id = 'address-note'
   address.setAttribute('aria-describedby', 'address-note reconstruction-status')
   const submit = element('button', 'Restore the missing address')
@@ -110,12 +110,12 @@ export function renderArchive(room: HTMLElement, content: Archive, secret: strin
       return
     }
     if (!values.every((id, i) => id === content.puzzle.order[i])) {
-      status.textContent = 'These copies do not fit that order. The revision counter survives even when a copy date changes.'
+      status.textContent = 'These copies do not fit that order.'
       return
     }
     const restored = address.value.trim().toLowerCase().replace(/^\/+|\/+$/g, '').trim().replace(/\s+/g, '-')
     if (restored !== content.puzzle.next.route) {
-      status.textContent = 'The files are in order. Compare their earlier revisions and read the missing margin words in that same order.'
+      status.textContent = 'The files are in order. That address did not match.'
       return
     }
     submit.disabled = true
@@ -123,7 +123,6 @@ export function renderArchive(room: HTMLElement, content: Archive, secret: strin
     continuation(room, content.puzzle.next)
   })
   room.append(form)
-  hints(room, content.puzzle.hints)
 }
 
 function renderDocument(viewer: HTMLElement, name: string, doc: RecoveredDocument) {

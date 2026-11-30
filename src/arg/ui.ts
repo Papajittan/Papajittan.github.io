@@ -11,24 +11,6 @@ export function paragraphs(parent: HTMLElement, lines: string[]) {
   lines.forEach(line => parent.append(element('p', line)))
 }
 
-export function hints(parent: HTMLElement, lines: string[]) {
-  const details = element('details', '', 'help')
-  details.append(element('summary', 'A small hint'), element('p', lines[0]))
-  let index = 1
-  if (lines.length > 1) {
-    const more = element('button', 'A little more')
-    more.type = 'button'
-    const output = element('div')
-    output.setAttribute('aria-live', 'polite')
-    more.addEventListener('click', () => {
-      output.append(element('p', lines[index++]))
-      if (index === lines.length) more.disabled = true
-    })
-    details.append(output, more)
-  }
-  parent.append(details)
-}
-
 export function continuation(parent: HTMLElement, next: Continuation) {
   if (!/^[a-z][a-z0-9-]{1,63}$/.test(next.route)) throw new Error('Invalid destination')
   const receipt = element('section', '', 'receipt')

@@ -1,4 +1,4 @@
-import { continuation, hints } from './ui'
+import { continuation } from './ui'
 
 export function setupDiscovery() {
   const discovery = document.querySelector<HTMLDetailsElement>('#earlier-copy')
@@ -18,17 +18,12 @@ export function setupDiscovery() {
     whisper.setAttribute('aria-expanded', String(discovery.open))
     if (!discovery.open) whisper.textContent = "Let's all love Lain."
   })
-  hints(discovery, [
-    'The alphabet has twenty-six positions. Begin counting at one.',
-    '23 is W. 09 is I. Read all five positions, then enter the directory name.',
-    'The five letters name an earlier connection. Enter them together; capital letters are fine.',
-  ])
   form.addEventListener('submit', async event => {
     event.preventDefault()
     const positions = discovery.dataset.letterPositions!.split(' ').map(Number)
     const directory = positions.map(n => String.fromCharCode(96 + n)).join('')
     if (answer.value.trim().replace(/^\/+|\/+$/g, '').toLowerCase() !== directory) {
-      status.textContent = 'That directory does not match the five positions. The alphabet note may help.'
+      status.textContent = 'That directory does not match.'
       return
     }
     const button = form.querySelector('button')!

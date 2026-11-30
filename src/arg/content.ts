@@ -16,7 +16,7 @@ export interface Transmission extends BaseContent {
   lines: string[]
   records: { time: string; text: string }[]
   recordNote: string
-  puzzle: { prompt: string; hints: string[]; answer: string; next: Continuation }
+  puzzle: { prompt: string; answer: string; next: Continuation }
 }
 export interface RecoveredDocument {
   revision: string
@@ -29,7 +29,7 @@ export interface RecoveredDocument {
 export interface Archive extends BaseContent {
   kind: 'archive'
   files: { id: string; name: string }[]
-  puzzle: { prompt: string; hints: string[]; order: string[]; next: Continuation }
+  puzzle: { prompt: string; order: string[]; next: Continuation }
 }
 export interface Ending extends BaseContent {
   kind: 'ending'

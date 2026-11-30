@@ -21,9 +21,7 @@
 .unlock-form button, .puzzle-form > button { justify-self: start; }
 .unlock-form .muted { font-size: .8rem; }
 .status { min-height: 1.8em; color: #c5d5df; font-size: .85rem; }
-.help { max-width: 65ch; margin-top: 1.5rem; color: #a8b7c5; font-size: .85rem; }
-.help summary, .comparison summary { cursor: pointer; padding: .6rem 0; min-height: 44px; color: #c5ac79; }
-.help p { margin-top: .8rem; }
+.comparison summary { cursor: pointer; padding: .6rem 0; min-height: 44px; color: #c5ac79; }
 .arg-bottom { border-top: 1px solid #34485c; padding-top: 1rem; margin-top: 7rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .7rem; }
 .skip-link { position: absolute; left: 1rem; top: -100px; padding: .7rem; background: #101a2e; z-index: 10000; }
 .skip-link:focus { top: 1rem; }
